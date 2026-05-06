@@ -1,0 +1,13 @@
+SELECT 
+    hotel_id,
+    COUNT(booking_id) AS total_completed_bookings,
+    AVG(total_price) AS average_revenue
+FROM 
+    Bookings
+WHERE 
+    status = 'COMPLETED'
+GROUP BY 
+    hotel_id
+HAVING 
+    COUNT(booking_id) >= 50 
+    AND AVG(total_price) > 3000000;
